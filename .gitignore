@@ -12,3 +12,4 @@ backend/prisma/*.db-journal
 coverage/
 backend/test-api.ps1
 frontend/.env
+docs/screenshots/

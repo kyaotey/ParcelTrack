@@ -24,4 +24,44 @@ async function list(req, res, next) {
   }
 }
 
-module.exports = { create, list };
+async function getById(req, res, next) {
+  try {
+    const parcel = await parcelService.getParcelById(req.params.id);
+    return res.status(200).json({
+      success: true,
+      data: { parcel },
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function update(req, res, next) {
+  try {
+    const parcel = await parcelService.updateParcel(req.params.id, req.body);
+    return res.status(200).json({
+      success: true,
+      data: { parcel },
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function createEvent(req, res, next) {
+  try {
+    const { parcel, event } = await parcelService.createEvent(
+      req.params.id,
+      req.body,
+      req.user.id
+    );
+    return res.status(201).json({
+      success: true,
+      data: { parcel, event },
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+module.exports = { create, list, getById, update, createEvent };

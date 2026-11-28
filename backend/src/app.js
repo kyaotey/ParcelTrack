@@ -6,6 +6,7 @@ const { clientUrl, isDev } = require('./config/env');
 const { errorHandler, notFoundHandler } = require('./middleware/errorHandler');
 const authRoutes = require('./modules/auth/auth.routes');
 const parcelRoutes = require('./modules/parcels/parcel.routes');
+const trackingRoutes = require('./modules/tracking/tracking.routes');
 
 const app = express();
 
@@ -43,6 +44,7 @@ app.get('/api/health', (req, res) => {
 // 6. Route mounting
 app.use('/api/auth', authRoutes);
 app.use('/api/parcels', parcelRoutes);
+app.use('/api/tracking', trackingRoutes);
 
 // 7. 404 catch-all
 app.use(notFoundHandler);
